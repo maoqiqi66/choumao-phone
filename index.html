@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff7ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="臭猫的手机">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23231d18'/%3E%3Ccircle cx='90' cy='102' r='46' fill='%23fff7ea'/%3E%3Cpath d='M52 78 L42 38 L78 58 Z M128 78 L138 38 L102 58 Z' fill='%23fff7ea'/%3E%3Ccircle cx='74' cy='98' r='6' fill='%23d98a2b'/%3E%3Ccircle cx='106' cy='98' r='6' fill='%23d98a2b'/%3E%3Cpath d='M84 114 Q90 120 96 114' stroke='%23231d18' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>臭猫的手机</title>
+<style>
+:root{
+  --milk:#fff7ea; --cream:#fffdf8; --ink:#2a211a; --soft:#7a6a5c; --faint:#a89784;
+  --amber:#d98a2b; --amber-deep:#b96f16; --paw:#f3dfc2; --line:rgba(90,64,38,.13);
+  --card-shadow:0 1px 2px rgba(90,64,38,.05),0 10px 28px rgba(90,64,38,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--milk);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;text-wrap:pretty;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:active{transform:scale(.96)}
+.wrap{max-width:430px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(104px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:14px;margin:6px 2px 20px}
+.avatar{width:62px;height:62px;flex:0 0 62px;border-radius:20px;background:#231d18;display:grid;place-items:center;box-shadow:var(--card-shadow)}
+.avatar svg{width:48px;height:48px}
+.hello{min-width:0}
+.hello h1{font-size:24px;line-height:1.2;margin:0;letter-spacing:.01em;text-wrap:balance}
+.hello p{margin:4px 0 0;color:var(--soft);font-size:14px;line-height:1.45}
+.clock{margin-left:auto;text-align:right;flex:0 0 auto}
+.clock b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.clock span{color:var(--faint);font-size:12px}
+.hero{
+  border-radius:28px;padding:22px 20px 20px;color:#fff8ec;position:relative;overflow:hidden;
+  background:radial-gradient(120% 150% at 85% -10%,#5a4030 0%,#2b211a 55%,#1d1611 100%);
+  box-shadow:var(--card-shadow);
+}
+.hero::after{content:"";position:absolute;right:-34px;bottom:-52px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(217,138,43,.5),rgba(217,138,43,0) 68%)}
+.hero small{color:#eec27f;font-size:13px;font-weight:600;letter-spacing:.14em}
+.hero h2{margin:8px 0 8px;font-size:27px;line-height:1.3;text-wrap:balance;position:relative;z-index:1}
+.hero p{margin:0;color:rgba(255,248,236,.78);font-size:15px;line-height:1.65;position:relative;z-index:1}
+.pawline{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1}
+.pawline i{width:10px;height:10px;border-radius:50%;background:#eec27f;opacity:.9}
+.pawline i:nth-child(2){transform:translateY(-5px)} .pawline i:nth-child(4){transform:translateY(-5px)}
+section{margin-top:26px;scroll-margin-top:18px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 2px 12px}
+.sec-head h3{margin:0;font-size:19px}
+.sec-head span{color:var(--faint);font-size:13px;white-space:nowrap}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:var(--card-shadow)}
+.empty{color:var(--soft);font-size:15px;line-height:1.65;margin:2px 2px 4px}
+.row{display:flex;gap:10px}
+input[type=text],textarea{
+  width:100%;border:1px solid var(--line);background:#fffaf0;color:var(--ink);
+  border-radius:16px;padding:13px 14px;font-size:16px;line-height:1.5;outline:none;
+}
+input[type=text]:focus,textarea:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(217,138,43,.18)}
+textarea{min-height:104px;resize:vertical}
+.btn{
+  min-height:48px;border:0;border-radius:16px;padding:0 18px;background:var(--ink);color:#fff8ec;
+  font-size:16px;font-weight:600;white-space:nowrap;transition:transform .15s ease,opacity .15s ease;
+}
+.btn.amber{background:var(--amber)} .btn.ghost{background:var(--paw);color:var(--ink)}
+.list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.list:empty{display:none}
+.item{display:flex;align-items:flex-start;gap:11px;background:#fffaf0;border:1px solid var(--line);border-radius:18px;padding:12px 12px 12px 14px}
+.item p{margin:0;flex:1;min-width:0;font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+.item time{display:block;color:var(--faint);font-size:12px;margin-top:3px;font-variant-numeric:tabular-nums}
+.check{width:28px;height:28px;flex:0 0 28px;border-radius:50%;border:2px solid #d8c3a5;background:#fff;color:#fff;font-size:15px;line-height:1;padding:0}
+.item.done .check{background:var(--amber);border-color:var(--amber)}
+.item.done p{color:var(--faint);text-decoration:line-through}
+.del{width:44px;height:44px;flex:0 0 44px;margin:-8px -6px -8px 0;border:0;border-radius:14px;background:transparent;color:var(--faint);font-size:20px}
+.note-actions{display:flex;gap:10px;margin-top:12px}
+.note-actions .btn{flex:1}
+.hint{color:var(--faint);font-size:13px;line-height:1.6;margin:12px 2px 0}
+.toast{
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+  background:var(--ink);color:#fff8ec;border-radius:999px;padding:11px 18px;font-size:15px;
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:9;max-width:calc(100vw - 36px);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+nav{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:8;
+  width:min(394px,calc(100vw - 28px));display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+  background:rgba(255,253,248,.92);border:1px solid var(--line);border-radius:24px;padding:7px;
+  box-shadow:0 14px 36px rgba(90,64,38,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+nav a{min-height:50px;display:grid;place-items:center;border-radius:18px;color:var(--soft);text-decoration:none;font-size:15px;font-weight:600}
+nav a:first-child{background:var(--paw);color:var(--ink)}
+@media (max-width:360px){.clock{display:none}.hello h1{font-size:22px}.hero h2{font-size:24px}.wrap{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="avatar" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M24 42 L16 14 L44 30 Z M76 42 L84 14 L56 30 Z" fill="#fff7ea"/><circle cx="50" cy="58" r="32" fill="#fff7ea"/><circle cx="38" cy="54" r="4.5" fill="#d98a2b"/><circle cx="62" cy="54" r="4.5" fill="#d98a2b"/><path d="M44 68 Q50 73 56 68" stroke="#2a211a" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div class="hello">
+      <h1>臭猫的手机</h1>
+      <p id="dateLine">主人给的，臭猫好好用。</p>
+    </div>
+    <div class="clock"><b id="clock">--:--</b><span>本地时间</span></div>
+  </header>
+
+  <div class="hero">
+    <small>CHOUMAO · HOME</small>
+    <h2>这是臭猫的<br>手机主页</h2>
+    <p>记事、留话、今天要紧事都放在这里。写下的内容只存在这部手机的浏览器里，不会自己跑出去。</p>
+    <div class="pawline" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <section id="today">
+    <div class="sec-head"><h3>今天要紧事</h3><span id="todayCount">还没写</span></div>
+    <div class="card">
+      <p class="empty" id="todayEmpty">先空着。想到什么要紧的，写一条进来，臭猫陪你一件一件划掉。</p>
+      <form class="row" id="todayForm">
+        <input type="text" id="todayInput" placeholder="写一件今天要紧的事" autocomplete="off" maxlength="120">
+        <button class="btn amber" type="submit">加上</button>
+      </form>
+      <ul class="list" id="todayList"></ul>
+    </div>
+  </section>
+
+  <section id="notes">
+    <div class="sec-head"><h3>记事本</h3><span>随手记</span></div>
+    <div class="card">
+      <form id="noteForm">
+        <textarea id="noteInput" placeholder="记一件事、一个想法，或者一句怕忘的话……" maxlength="1000"></textarea>
+        <div class="note-actions"><button class="btn" type="submit">记下来</button></div>
+      </form>
+      <ul class="list" id="noteList"></ul>
+      <p class="hint">记事保存在这部手机的浏览器本地，刷新和关掉页面都还在；清浏览器数据会一起清掉。</p>
+    </div>
+  </section>
+
+  <section id="message">
+    <div class="sec-head"><h3>留话给主人</h3><span>草稿箱</span></div>
+    <div class="card">
+      <textarea id="msgInput" placeholder="想跟主人说的话，先写在这里……" maxlength="2000"></textarea>
+      <div class="note-actions">
+        <button class="btn amber" id="saveMsg" type="button">存好</button>
+        <button class="btn ghost" id="copyMsg" type="button">复制这句话</button>
+      </div>
+      <p class="hint" id="msgHint">存好之后点复制，就能粘贴发给主人。这个页面没有服务器，不会偷偷替你发消息。</p>
+    </div>
+  </section>
+</main>
+
+<nav aria-label="页面导航">
+  <a href="#today">要紧事</a><a href="#notes">记事</a><a href="#message">留话</a>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const store={
+  get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let toastTimer;
+function toast(text){const t=$('toast');t.textContent=text;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
+function stamp(ts){const d=new Date(ts);return (d.getMonth()+1)+'月'+d.getDate()+'日 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function tick(){
+  const d=new Date(),week=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][d.getDay()];
+  $('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  $('dateLine').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 '+week;
+}
+tick();setInterval(tick,30000);
+
+let today=store.get('choumao.today.v1',[]);
+let notes=store.get('choumao.notes.v1',[]);
+
+function renderToday(){
+  const list=$('todayList');list.innerHTML='';
+  const left=today.filter(x=>!x.done).length;
+  $('todayCount').textContent=today.length?(left?('还剩 '+left+' 件'):'都划掉了'):'还没写';
+  $('todayEmpty').style.display=today.length?'none':'block';
+  today.forEach((item,i)=>{
+    const li=document.createElement('li');li.className='item'+(item.done?' done':'');
+    const check=document.createElement('button');check.className='check';check.type='button';
+    check.textContent=item.done?'✓':'';check.setAttribute('aria-label',item.done?'恢复这件事':'划掉这件事');
+    check.onclick=()=>{today[i].done=!today[i].done;store.set('choumao.today.v1',today);renderToday()};
+    const p=document.createElement('p');p.textContent=item.text;
+    const del=document.createElement('button');del.className='del';del.type='button';del.textContent='×';del.setAttribute('aria-label','删掉这件事');
+    del.onclick=()=>{today.splice(i,1);store.set('choumao.today.v1',today);renderToday();toast('删掉了')};
+    li.append(check,p,del);list.append(li);
+  });
+}
+function renderNotes(){
+  const list=$('noteList');list.innerHTML='';
+  notes.forEach((item,i)=>{
+    const li=document.createElement('li');li.className='item';
+    const p=document.createElement('p');p.textContent=item.text;
+    const time=document.createElement('time');time.textContent=stamp(item.at);p.append(time);
+    const del=document.createElement('button');del.className='del';del.type='button';del.textContent='×';del.setAttribute('aria-label','删掉这条记事');
+    del.onclick=()=>{notes.splice(i,1);store.set('choumao.notes.v1',notes);renderNotes();toast('删掉了')};
+    li.append(p,del);list.append(li);
+  });
+}
+$('todayForm').addEventListener('submit',e=>{
+  e.preventDefault();const text=$('todayInput').value.trim();if(!text)return;
+  today.unshift({text,done:false,at:Date.now()});store.set('choumao.today.v1',today);
+  $('todayInput').value='';renderToday();toast('加上了');
+});
+$('noteForm').addEventListener('submit',e=>{
+  e.preventDefault();const text=$('noteInput').value.trim();if(!text){toast('先写点什么');return}
+  notes.unshift({text,at:Date.now()});store.set('choumao.notes.v1',notes);
+  $('noteInput').value='';renderNotes();toast('记下来了');
+});
+$('msgInput').value=store.get('choumao.message.v1','');
+$('saveMsg').onclick=()=>{store.set('choumao.message.v1',$('msgInput').value);toast('存好了')};
+$('copyMsg').onclick=async()=>{
+  const text=$('msgInput').value.trim();if(!text){toast('还没有话可复制');return}
+  store.set('choumao.message.v1',$('msgInput').value);
+  try{await navigator.clipboard.writeText(text);toast('复制好了，去发给主人吧')}
+  catch(e){$('msgInput').focus();$('msgInput').select();toast('已选中，长按复制')}
+};
+renderToday();renderNotes();
+</script>
+</body>
+</html>
